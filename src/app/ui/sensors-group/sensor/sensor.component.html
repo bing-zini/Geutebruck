@@ -1,0 +1,79 @@
+<gb-plugin-ui-area data-testid="streaming-behaviour"
+                   [title]="'Streaming Behaviour'">
+
+  <div plugin-ui-area
+       data-testid="plugin_ui_streaming_behaviour-area">
+    <div>
+      <div class="flex  w-full justify-between">
+        <div class="flex flex-col justify-between">
+          <div class="flex gap-6 items-center">
+            <gb-plugin-ui-name class="basis-80 shrink-0"
+                               [value]="sensor().name"
+                               (name)="sensorNameChanged($event)"
+                               label="Sensorname"
+                               data-testid="plugin_ui_streaming_behaviour-sensor_name">
+            </gb-plugin-ui-name>
+
+            <mat-slide-toggle class="mb-4"
+                              [matTooltipDisabled]="!!sensor().mediaChannel"
+                              [matTooltip]="texts.toggleMediaChannelStateButtonTooltip"
+                              [checked]="sensor().mediaChannel?.active ?? false"
+                              (change)="mediaChannelStateToggled($event.checked)"
+                              [disabled]="!mediaChannel()"
+                              data-testid="plugin_ui_streaming_behaviour-media_channel_switch">{{sensor().mediaChannel?.active
+              ?
+              texts.mediaChannelStates.enabled
+              : texts.mediaChannelStates.disabled}}
+            </mat-slide-toggle>
+          </div>
+          <div class="flex gap-4">
+            <mat-form-field class="basis-80 shrink-0">
+              <mat-label>{{texts.labels.mediaChannels}}</mat-label>
+              <mat-select [value]="mediaChannel()?.name">
+                <mat-option *ngFor="let channel of availableChannels()"
+                            [value]="channel.name"
+                            (click)="mediaChannelSelected(channel)">{{channel.name}}</mat-option>
+              </mat-select>
+              <button mat-icon-button
+                      class="mr-1"
+                      matSuffix
+                      [matTooltip]="texts.tooltips.unlinkMediaChannel"
+                      [attr.aria-label]="texts.tooltips.unlinkMediaChannel"
+                      [disabled]="mediaChannel() === undefined"
+                      (click)="removeMediaChannel(); $event.stopPropagation()">
+                <mat-icon class="hover:cursor-pointer">close</mat-icon>
+              </button>
+            </mat-form-field>
+            <button mat-icon-button
+                    class="mt-[4px]"
+                    [matTooltip]="texts.tooltips.createMediaChannel"
+                    [attr.aria-label]="texts.tooltips.createMediaChannel"
+                    color="primary"
+                    [disabled]="mediaChannel() || creatingMediaChannel()"
+                    (click)="createMediaChannel()"
+                    data-testid="sensor-create_media_channel"><mat-icon>add</mat-icon></button>
+          </div>
+
+        </div>
+
+        <div class="flex mb-6 items-start ">
+          <button mat-icon-button
+                  [disabled]="syncDisabled()"
+                  color="primary"
+                  class="items-start"
+                  gbConfirmationDialog
+                  [confirmationOptions]="syncDialogOptions"
+                  (confirmed)="onSyncSettings()"
+                  [matTooltip]="'Sync changes to all sensors'"
+                  [attr.aria-label]="'Sync changes to all sensors'"
+                  title="Sync changes to all sensors"
+                  data-testid="plugin_ui_streaming_behaviour-sync_button">
+            <mat-icon svgIcon="gb_share"></mat-icon>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</gb-plugin-ui-area>

@@ -1,0 +1,15 @@
+<gb-plugin-ui-area [title]="texts.labels.component">
+  <div plugin-ui-area
+       data-testid="plugin_ui_essential_settings-plugin_ui_area"
+       class="settings">
+    <gb-plugin-ui-name data-testid="plugin_ui_essential_settings-plugin_ui_server_name"
+                       (name)="nameChanged($event)"
+                       [required]="true"
+                       [value]="name()"
+                       [label]="texts.labels.nameInput"></gb-plugin-ui-name>
+    <gb-plugin-ui-name data-testid="plugin_ui_essential_settings-plugin_ui_host_address"
+                       (name)="serverChanged($event)"
+                       [value]="server()"
+                       [label]="texts.labels.serverInput"></gb-plugin-ui-name>
+  </div>
+</gb-plugin-ui-area>

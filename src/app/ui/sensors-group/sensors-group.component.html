@@ -1,0 +1,53 @@
+<div class="relative">
+  <button class="add_button"
+          [matTooltip]="addButtonTooltip()"
+          mat-mini-fab
+          color="primary"
+          (click)="addSensor()"
+          [disabled]="maxSensorsReached() || creatingSensors() || updatingSettings()"
+          data-testid="plugin_ui_streaming_behaviour_group-add_sensor_button">
+    <mat-icon class="text-black">add</mat-icon>
+  </button>
+  <mat-tab-group mat-stretch-tabs="false"
+                 mat-align-tabs="start"
+                 class="w-full"
+                 #matTabGroup
+                 [animationDuration]="0"
+                 [selectedIndex]="index()"
+                 (selectedIndexChange)="sensorSelected($event)"
+                 data-testid="plugin_ui_streaming_behaviour_group-tab_group">
+
+    <mat-tab *ngFor="let sensorView of sensorsView(); index as i"
+             data-testid="plugin_ui_streaming_behaviour_group-tab">
+      <div *ngIf="getSensor(sensorView.id) as sensorValue">
+
+
+        <ng-template mat-tab-label>
+          <span class="flex items-center justify-between gap-2"
+                [ngClass]="index() === i ? 'text-primary' : 'text-white'">
+            <mat-icon *ngIf="!sensorValue.mediaChannel?.active"
+                      data-testid="streaming-behaviour_mat-icon-warning"
+                      class="text-[#FF9C28]">warning</mat-icon>
+            <span data-testid="plugin_ui_streaming_behaviour_group-tab-sensor">
+              Sensor {{sensorValue.id + 1}}
+            </span>
+
+            <button class="flex relative left-2 justify-center"
+                    *ngIf=" index() === i && sensorsView().length > 1"
+                    data-testid="plugin_ui_streaming_behaviour_group-tab-delete_sensor_button"
+                    mat-icon-button
+                    [disabled]="deletingSensor() || updatingSettings()"
+                    (click)="deleteSensor(sensorValue.id)">
+              <mat-icon>delete</mat-icon>
+            </button>
+
+          </span>
+        </ng-template>
+
+        <gb-sensor [value]="sensorValue"
+                   data-testid="plugin_ui_streaming_behaviour_group-tab-streaming_behaviour">
+        </gb-sensor>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

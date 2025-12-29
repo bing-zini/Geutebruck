@@ -1,0 +1,11 @@
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.settings__essentials {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}

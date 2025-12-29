@@ -1,0 +1,133 @@
+{
+  "name": "plugins-aibridge-ui",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/plugins/aibridge-ui/src",
+  "prefix": "gb",
+  "tags": ["type:app"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:webpack-browser",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/plugins/aibridge-ui",
+        "index": "apps/plugins/aibridge-ui/src/index.html",
+        "main": "apps/plugins/aibridge-ui/src/main.ts",
+        "polyfills": "apps/plugins/aibridge-ui/src/polyfills.ts",
+        "tsConfig": "apps/plugins/aibridge-ui/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          "apps/plugins/aibridge-ui/src/favicon.ico",
+          "apps/plugins/aibridge-ui/src/assets",
+          {
+            "glob": "**/*",
+            "input": "libs/shared/ui-appearance/src/lib/icons/svg",
+            "output": "/assets/svg/"
+          }
+        ],
+        "styles": [
+          "apps/plugins/aibridge-ui/src/styles.scss",
+          "libs/shared/ui-appearance/src/lib/theming/gb-base.scss"
+        ],
+        "scripts": [],
+        "customWebpackConfig": {
+          "path": "apps/plugins/aibridge-ui/webpack.config.js"
+        }
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1.5mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "500kb",
+              "maximumError": "1.5mb"
+            }
+          ],
+          "outputHashing": "all",
+          "customWebpackConfig": {
+            "path": "apps/plugins/aibridge-ui/webpack.prod.config.js"
+          }
+        },
+        "development": {
+          "buildOptimizer": false,
+          "optimization": false,
+          "vendorChunk": true,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "namedChunks": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@nx/angular:webpack-dev-server",
+      "configurations": {
+        "production": {
+          "browserTarget": "plugins-aibridge-ui:build:production"
+        },
+        "development": {
+          "browserTarget": "plugins-aibridge-ui:build:development"
+        }
+      },
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4204,
+        "publicHost": "http://localhost:4204",
+        "proxyConfig": "apps/plugins/aibridge-ui/proxy.conf.json"
+      }
+    },
+    "extract-i18n": {
+      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "options": {
+        "browserTarget": "plugins-aibridge-ui:build"
+      }
+    },
+    "lint": {
+      "executor": "@nx/linter:eslint",
+      "options": {
+        "lintFilePatterns": [
+          "apps/plugins/aibridge-ui/**/*.ts",
+          "apps/plugins/aibridge-ui/**/*.html"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/apps/plugins/aibridge-ui"],
+      "options": {
+        "jestConfig": "apps/plugins/aibridge-ui/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "serve-static": {
+      "executor": "@nrwl/web:file-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "plugins-aibridge-ui:build",
+        "port": 4204
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "plugins-aibridge-ui:build:development"
+        },
+        "production": {
+          "buildTarget": "plugins-aibridge-ui:build:production"
+        }
+      }
+    },
+    "mui-pack": {
+      "executor": "./tools/executors/mui-pack:mui-pack",
+      "options": {
+        "app": "plugins/aibridge-ui"
+      }
+    },
+    "release": {
+      "executor": "./tools/executors/releaseApp:release"
+    }
+  }
+}

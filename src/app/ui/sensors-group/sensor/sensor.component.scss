@@ -1,0 +1,54 @@
+.streaming-radio-group {
+  display: flex;
+  flex-direction: row;
+  margin: 15px 0;
+  align-items: flex-start;
+}
+.streaming-container {
+  background-color: #212121;
+  border: 1px solid #ffffff57;
+  border-radius: 8px;
+}
+
+.streaming-radio-button {
+  margin: 5px;
+}
+gb-plugin-ui-switch-input {
+  flex: 3;
+}
+
+.streaming_behaviour__dual {
+  display: flex;
+  flex-direction: column;
+}
+.behaviour__header {
+  display: inline-block;
+}
+.plugin_container__hardware_settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  width: 100%;
+}
+
+.plugin_container__hardware_settings > .settings_container {
+  flex: 1 1 10%;
+}
+
+.hardware__settings {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  width: 100%;
+  align-items: center;
+}
+
+.snapshot_button {
+  background-color: rgba(0, 0, 0, 0.5);
+  color: #ffd700;
+}
+
+.snapshot_button:disabled {
+  color: #494949;
+  background-color: rgba(0, 0, 0, 0.2);
+}

@@ -1,0 +1,32 @@
+﻿<Project Sdk="Geutebrueck.RemotePlugins.Sdk/1.3.0">
+	
+	<!-- Begin Project -->
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<PlatformTarget>x64</PlatformTarget>
+		<Configurations>Debug;Release</Configurations>
+		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+		<PublicFilesDir>net8.0/public</PublicFilesDir>
+		<Version>0.9.0</Version>
+        <Company>EdgeDX</Company>
+        <Product>AIBridgePlugin DLL</Product>
+        <Copyright>Copyright © 2025</Copyright>
+        <Description>AIBridgePlugin for Geutebrück VMS</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Geutebrueck.Shared.Modules" Version="1.11.0" />
+		<PackageReference Include="SkiaSharp" Version="2.88.6" />
+		<PackageReference Include="NetMQ" Version="4.0.1.13" />
+		    <PackageReference Include="System.Text.Json" Version="8.0.4" />
+	</ItemGroup>
+
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+	  <Exec Command="xcopy &quot;$(TargetDir)*.*&quot; &quot;$(SolutionDir)..\Simulator\plugins\AIBridgePlugin\&quot; /Y /I /E /R" />
+	</Target>
+
+	<!-- End Project -->
+
+</Project>

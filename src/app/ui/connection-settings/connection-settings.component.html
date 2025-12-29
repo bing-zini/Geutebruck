@@ -1,0 +1,73 @@
+<gb-plugin-ui-area [title]="'Connection Settings'"
+                   [progress]="progressBarProgress()"
+                   [progressbarActive]="progressbarActive()"
+                   [progressBarMode]="progressBarMode()">
+  <div title-suffix
+       data-testid="plugin_ui_connection_settings-title"
+       [matTooltip]="connectionStateTooltip()"
+       [matTooltipDisabled]="connectionStateTooltipDisabled()">
+    <div [ngSwitch]="connectionStateView()">
+      <div *ngSwitchCase="ConnectionStates.SUCCESS"
+           class="flex gap-2">
+        <mat-icon data-testid="plugin_ui_connection_settings-connection_state_success_icon"
+                  class="text-[#2da133]"
+                  svgIcon="check_circle"></mat-icon>
+      </div>
+      <div *ngSwitchCase="ConnectionStates.ERROR"
+           class="text-[#d43333] flex gap-2">
+        <mat-icon data-testid="plugin_ui_connection_settings-connection_state_error_icon"
+                  svgIcon="report"></mat-icon>
+      </div>
+    </div>
+  </div>
+  <div button-suffix
+       [matTooltipDisabled]="deviceInterfaceTooltipDisabled()"
+       [matTooltip]="deviceInterfaceTooltip()">
+    <button color="primary"
+            data-testid="plugin_ui_connection_settings-camera_interface_button"
+            (click)="openDeviceInterface()"
+            [disabled]="deviceInterfaceDisabled()"
+            mat-button>
+      <div class="flex items-center gap-1">
+        <mat-icon>launch</mat-icon>
+        <span>Device interface </span>
+      </div>
+    </button>
+  </div>
+
+
+  <div plugin-ui-area
+       class="settings">
+    <div class="settings__connection">
+      <gb-plugin-ui-combined-string data-testid="plugin_ui_connection_settings-plugin_combined_string"
+                                    [label]="texts.labels.connectionString"
+                                    [prefixes]="protocols()"
+                                    (combinedString)="protocolAndHostChanged($event)"
+                                    [prefix]="connectionString().protocol"
+                                    [text]="connectionString().host">
+      </gb-plugin-ui-combined-string>
+      <gb-plugin-ui-port data-testid="plugin_ui_connection_settings-plugin_ui_port"
+                         [label]="texts.labels.port"
+                         (port)="portChanged($event)"
+                         [value]="port()">
+      </gb-plugin-ui-port>
+      <mat-icon class="mt-4 text-white/50"
+                [matTooltip]="texts.tooltips.fastURLToolTip">information
+      </mat-icon>
+    </div>
+
+    <gb-plugin-ui-name data-testid="plugin_ui_connection_settings-plugin_ui_name"
+                       (name)="usernameChanged($event)"
+                       [value]="username()"
+                       label="Username"></gb-plugin-ui-name>
+
+    <gb-plugin-ui-password data-testid="plugin_ui_connection_settings-plugin_ui_password"
+                           [isDisabled]="passwordDisabed()"
+                           (password)="passwordChanged($event)"
+                           [value]="password()"></gb-plugin-ui-password>
+
+
+  </div>
+
+
+</gb-plugin-ui-area>

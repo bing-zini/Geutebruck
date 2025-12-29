@@ -1,0 +1,16 @@
+@mixin add_button_default {
+  position: absolute !important;
+  right: 24px;
+  top: 26px;
+  float: right;
+  z-index: 100;
+}
+.add_button {
+  @include add_button_default();
+  color: #ffd700;
+}
+
+.add_button:disabled {
+  @include add_button_default();
+  color: #494949;
+}

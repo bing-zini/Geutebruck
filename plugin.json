@@ -1,0 +1,12 @@
+{
+	"Assembly": "net8.0/AIBridgePlugin.dll",
+	"PublicFiles": {
+		"Root": "public",
+		"Cache": {
+			"**/*": {
+				"Strategy": "None",
+				"Properties": {}
+			}
+		}
+	}
+} 
